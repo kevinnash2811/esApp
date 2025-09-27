@@ -1,0 +1,22 @@
+version: "3"
+
+services:
+  web:
+    build: 
+      context: ./00  # Ruta donde está tu Dockerfile
+      dockerfile: Dockerfile
+    image: esapp:1.0.0  # Opcional: para taggear la imagen
+    ports:
+      - "3001:80"
+    container_name: EsApp
+  api:
+    build:
+      context: ./01
+      dockerfile: Dockerfile
+    image: nestjs-app:1.0.0
+    ports:
+      - "3000:3000"
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+    container_name: nestjs-api
